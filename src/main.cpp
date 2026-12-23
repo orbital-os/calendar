@@ -53,8 +53,8 @@ int main(int argc, char** argv)
 
     // A running calendar takes the files and the day, and this process ends.
     dbus::Connection* bus = application.sessionBus();
-    if (bus && !bus->requestName("org.dot.Calendar")) {
-        dbus::Proxy existing(bus, "org.dot.Calendar", "/Calendar", "org.dot.Calendar");
+    if (bus && !bus->requestName("org.orbital.Calendar")) {
+        dbus::Proxy existing(bus, "org.orbital.Calendar", "/Calendar", "org.orbital.Calendar");
         existing.setTimeout(std::chrono::seconds(5));
         existing.call("open", files, date);
         return 0;
@@ -66,7 +66,7 @@ int main(int argc, char** argv)
     CalendarModel model(&store);
     std::unique_ptr<dbus::Object> object;
     if (bus) {
-        object = std::make_unique<dbus::Object>(bus, "/Calendar", "org.dot.Calendar");
+        object = std::make_unique<dbus::Object>(bus, "/Calendar", "org.orbital.Calendar");
         object->addMethod("activateWindow", [&model] { model.activateWindow(); });
         object->addMethod("open", [&model](const std::vector<std::string>& files, const std::string& date) {
             model.open(files, date);

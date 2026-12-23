@@ -17,7 +17,7 @@ int main()
     orbital::i18n::setDomain("dot-calendar");
     orbital::base::EventLoop loop;
     orbital::base::dbus::Connection* bus = orbital::base::dbus::Connection::session(&loop);
-    if (!bus || !bus->requestName("org.dot.CalendarReminders"))
+    if (!bus || !bus->requestName("org.orbital.CalendarReminders"))
         return 0;
 
     orbital::base::SessionLanguage language(bus);
