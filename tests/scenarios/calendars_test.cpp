@@ -21,7 +21,7 @@
 #include <utility>
 #include <vector>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 using CalendarsTest = Scenario;
 

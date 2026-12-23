@@ -15,10 +15,10 @@
 
 extern char** environ;
 
-namespace dbus = dot::base::dbus;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
+namespace dbus = orbital::base::dbus;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
 // A snoozed reminder comes back after this long.
 static const int SnoozeMinutes = 10;

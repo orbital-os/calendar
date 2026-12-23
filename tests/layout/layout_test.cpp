@@ -30,7 +30,7 @@
 #include <functional>
 
 namespace fs = std::filesystem;
-using namespace dot::ui;
+using namespace orbital::ui;
 
 static uint64_t g_frameTime = 1000000000;
 
@@ -47,7 +47,7 @@ static void advance(Window& window, int milliseconds = 0)
 // Runs what the event loop has queued, such as moves done after a drag.
 static void runPosted()
 {
-    dot::base::EventLoop& loop = Application::instance()->loop();
+    orbital::base::EventLoop& loop = Application::instance()->loop();
     loop.post([&loop] { loop.quit(); });
     loop.run();
 }

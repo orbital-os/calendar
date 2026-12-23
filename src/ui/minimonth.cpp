@@ -14,7 +14,7 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 MiniMonth::MiniMonth(CalendarModel* model)
     : m_model(model)

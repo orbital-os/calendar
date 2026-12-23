@@ -33,29 +33,29 @@ class Scenario : public testing::Test
 {
 public:
     // A driver of the newest dialog over the window the driver works.
-    static std::unique_ptr<dot::ui::TestDriver> dialogOver(dot::ui::TestDriver& driver)
+    static std::unique_ptr<orbital::ui::TestDriver> dialogOver(orbital::ui::TestDriver& driver)
     {
         runPosted();
-        dot::ui::Window* window = driver.dialog();
+        orbital::ui::Window* window = driver.dialog();
         if (!window) {
             ADD_FAILURE() << "no dialog over the window";
             return nullptr;
         }
-        auto dialog = std::make_unique<dot::ui::TestDriver>(*window, failure);
+        auto dialog = std::make_unique<orbital::ui::TestDriver>(*window, failure);
         dialog->layout();
         return dialog;
     }
 
     // The dialogs over the window went, as after a close or a choice.
-    static bool closes(dot::ui::TestDriver& driver)
+    static bool closes(orbital::ui::TestDriver& driver)
     {
-        return dot::ui::TestDriver::waitFor([&driver] { return !driver.dialog(); });
+        return orbital::ui::TestDriver::waitFor([&driver] { return !driver.dialog(); });
     }
 
     // What the loop has queued, as it runs between a user's inputs.
     static void runPosted()
     {
-        dot::base::EventLoop& loop = dot::ui::Application::instance()->loop();
+        orbital::base::EventLoop& loop = orbital::ui::Application::instance()->loop();
         loop.post([&loop] { loop.quit(); });
         loop.run();
     }
@@ -64,12 +64,12 @@ public:
     // is a click of its own.
     static void pauseBetweenClicks()
     {
-        dot::ui::TestDriver::waitFor([] { return false; }, std::chrono::milliseconds(450));
+        orbital::ui::TestDriver::waitFor([] { return false; }, std::chrono::milliseconds(450));
     }
 
     // The day selected, as the day view shows it; the View menu item of the
     // view to go back to.
-    static Date selectedDay(dot::ui::TestDriver& driver, const std::string& backTo)
+    static Date selectedDay(orbital::ui::TestDriver& driver, const std::string& backTo)
     {
         driver.chooseMenuItem("View", "Day");
         const TimeGridView* day = driver.find<TimeGridView>("view:day");
@@ -80,7 +80,7 @@ public:
 
     // A new event for tomorrow, nine to ten, from the File menu of the day
     // view; the editor's driver.
-    static std::unique_ptr<dot::ui::TestDriver> newEventTomorrow(dot::ui::TestDriver& driver)
+    static std::unique_ptr<orbital::ui::TestDriver> newEventTomorrow(orbital::ui::TestDriver& driver)
     {
         driver.chooseMenuItem("View", "Day");
         driver.click("navigation:next");
@@ -89,9 +89,9 @@ public:
     }
 
     // An item of the box's list, picked from the list it opens.
-    static void choose(dot::ui::TestDriver& dialog, const std::string& box, size_t index)
+    static void choose(orbital::ui::TestDriver& dialog, const std::string& box, size_t index)
     {
-        const dot::ui::ComboBox* combo = dialog.find<dot::ui::ComboBox>(box);
+        const orbital::ui::ComboBox* combo = dialog.find<orbital::ui::ComboBox>(box);
         ASSERT_TRUE(combo);
         ASSERT_LT(index, combo->items().size());
         const std::string item = combo->items()[index];
@@ -100,12 +100,12 @@ public:
     }
 
     // Typed over what the editable box shows, and taken with Return.
-    static void typeOver(dot::ui::TestDriver& dialog, const std::string& box, const std::string& text)
+    static void typeOver(orbital::ui::TestDriver& dialog, const std::string& box, const std::string& text)
     {
         dialog.click(box);
-        dialog.typeKey(dot::ui::key::letter('a'), dot::ui::ControlModifier);
+        dialog.typeKey(orbital::ui::key::letter('a'), orbital::ui::ControlModifier);
         dialog.typeText(text);
-        dialog.typeKey(dot::ui::key::Return);
+        dialog.typeKey(orbital::ui::key::Return);
     }
 
 protected:
@@ -124,18 +124,18 @@ protected:
         m_window.reset();
         m_model.reset();
         m_store.reset();
-        dot::ui::Theme::setCurrent(dot::ui::Theme::light());
+        orbital::ui::Theme::setCurrent(orbital::ui::Theme::light());
         std::error_code error;
         std::filesystem::remove_all(m_dir, error);
     }
 
     // The window at its default size, shown.
-    dot::ui::TestDriver& open()
+    orbital::ui::TestDriver& open()
     {
         m_driver.reset();
         m_window = std::make_unique<CalendarWindow>(m_model.get(), false);
         m_window->show();
-        m_driver = std::make_unique<dot::ui::TestDriver>(*m_window->window(), failure);
+        m_driver = std::make_unique<orbital::ui::TestDriver>(*m_window->window(), failure);
         m_driver->layout();
         return *m_driver;
     }
@@ -161,5 +161,5 @@ private:
     static void failure(const std::string& message) { ADD_FAILURE() << message; }
 
     std::unique_ptr<CalendarWindow> m_window;
-    std::unique_ptr<dot::ui::TestDriver> m_driver;
+    std::unique_ptr<orbital::ui::TestDriver> m_driver;
 };

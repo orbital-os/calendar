@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::ui {
+namespace orbital::ui {
 class ComboBox;
 class DialogButton;
 class DialogWindow;
@@ -30,12 +30,12 @@ class FormCard;
 class EventDialog
 {
 public:
-    EventDialog(dot::ui::Window* parent, CalendarModel* model, EventForm event);
+    EventDialog(orbital::ui::Window* parent, CalendarModel* model, EventForm event);
     ~EventDialog();
 
     const EventForm& event() const { return m_event; }
     bool isNew() const { return m_event.key.empty(); }
-    dot::ui::Window* window() const;
+    orbital::ui::Window* window() const;
 
     void show();
     void close();
@@ -67,12 +67,12 @@ private:
     // The event keeps its length when its start moves.
     void setStart(Date date, int minute);
     void update();
-    void setUpTimeBox(dot::ui::ComboBox* box, std::function<int()> minute, std::function<void(int)> changed);
-    static void showTime(dot::ui::ComboBox* box, int minute);
+    void setUpTimeBox(orbital::ui::ComboBox* box, std::function<int()> minute, std::function<void(int)> changed);
+    static void showTime(orbital::ui::ComboBox* box, int minute);
 
     CalendarModel* m_model;
     EventForm m_event;
-    std::unique_ptr<dot::ui::DialogWindow> m_dialog;
+    std::unique_ptr<orbital::ui::DialogWindow> m_dialog;
 
     bool m_allDay = false;
     Date m_startDate;
@@ -88,23 +88,23 @@ private:
     int m_shownEndMinute = -1;
     std::vector<int> m_repeatValues;
 
-    dot::ui::TextField* m_title = nullptr;
-    dot::ui::TextField* m_location = nullptr;
-    dot::ui::TextArea* m_notes = nullptr;
-    dot::ui::Switch* m_allDaySwitch = nullptr;
+    orbital::ui::TextField* m_title = nullptr;
+    orbital::ui::TextField* m_location = nullptr;
+    orbital::ui::TextArea* m_notes = nullptr;
+    orbital::ui::Switch* m_allDaySwitch = nullptr;
     DateButton* m_startDateButton = nullptr;
     DateButton* m_endDateButton = nullptr;
     DateButton* m_untilButton = nullptr;
-    dot::ui::ComboBox* m_startTime = nullptr;
-    dot::ui::ComboBox* m_endTime = nullptr;
-    dot::ui::ComboBox* m_repeatBox = nullptr;
-    dot::ui::ComboBox* m_repeatEndBox = nullptr;
-    dot::ui::TextField* m_countField = nullptr;
-    dot::ui::Label* m_timesLabel = nullptr;
-    dot::ui::ComboBox* m_alarmBox = nullptr;
-    dot::ui::ComboBox* m_calendarBox = nullptr;
-    dot::ui::Label* m_error = nullptr;
-    dot::ui::View* m_repeatEndRow = nullptr;
+    orbital::ui::ComboBox* m_startTime = nullptr;
+    orbital::ui::ComboBox* m_endTime = nullptr;
+    orbital::ui::ComboBox* m_repeatBox = nullptr;
+    orbital::ui::ComboBox* m_repeatEndBox = nullptr;
+    orbital::ui::TextField* m_countField = nullptr;
+    orbital::ui::Label* m_timesLabel = nullptr;
+    orbital::ui::ComboBox* m_alarmBox = nullptr;
+    orbital::ui::ComboBox* m_calendarBox = nullptr;
+    orbital::ui::Label* m_error = nullptr;
+    orbital::ui::View* m_repeatEndRow = nullptr;
     FormCard* m_repeatCard = nullptr;
-    dot::ui::DialogButton* m_saveButton = nullptr;
+    orbital::ui::DialogButton* m_saveButton = nullptr;
 };

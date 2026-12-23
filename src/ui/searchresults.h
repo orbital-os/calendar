@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::ui {
+namespace orbital::ui {
 class Column;
 class Label;
 class ScrollView;
@@ -21,7 +21,7 @@ class CalendarWindow;
 
 // Events whose title, location or notes match, coming ones first, under
 // the day they fall on.
-class SearchResults : public dot::ui::View
+class SearchResults : public orbital::ui::View
 {
 public:
     explicit SearchResults(CalendarWindow* window);
@@ -32,7 +32,7 @@ public:
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     void update();
@@ -40,8 +40,8 @@ private:
     CalendarWindow* m_window;
     std::string m_text;
     std::vector<EventItem> m_results;
-    dot::ui::ScrollView* m_scroll;
-    dot::ui::Column* m_list;
-    dot::ui::Label* m_empty;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    orbital::ui::ScrollView* m_scroll;
+    orbital::ui::Column* m_list;
+    orbital::ui::Label* m_empty;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 };

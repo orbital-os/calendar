@@ -10,9 +10,9 @@
 
 std::string documentsDirectory()
 {
-    const std::string home = dot::base::paths::home();
+    const std::string home = orbital::base::paths::home();
     const std::optional<std::string> contents =
-        dot::base::file::read(dot::base::paths::configHome() + "/user-dirs.dirs");
+        orbital::base::file::read(orbital::base::paths::configHome() + "/user-dirs.dirs");
     if (contents) {
         std::istringstream lines(*contents);
         std::string line;

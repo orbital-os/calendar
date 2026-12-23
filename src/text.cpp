@@ -61,7 +61,7 @@ static int compareWith(UCollator* collator, std::string_view a, std::string_view
 
 int localeCompare(std::string_view a, std::string_view b)
 {
-    return dot::base::Locale::system().compare(a, b);
+    return orbital::base::Locale::system().compare(a, b);
 }
 
 int naturalCompare(std::string_view a, std::string_view b)

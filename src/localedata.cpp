@@ -9,9 +9,9 @@
 #include <cctype>
 #include <regex>
 
-using dot::base::CalendarDate;
-using dot::base::ClockTime;
-using dot::base::Locale;
+using orbital::base::CalendarDate;
+using orbital::base::ClockTime;
+using orbital::base::Locale;
 
 static Locale::FormatType formatType(LocaleData::Width width)
 {

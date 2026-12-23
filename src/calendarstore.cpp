@@ -15,7 +15,7 @@
 #include <regex>
 
 namespace fs = std::filesystem;
-namespace base = dot::base;
+namespace base = orbital::base;
 
 static const Rgb DefaultColor{0x3c, 0x81, 0xf6};
 static const char SubscriptionFile[] = "/subscription";

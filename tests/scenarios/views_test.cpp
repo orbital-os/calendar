@@ -14,7 +14,7 @@
 #include <string>
 #include <utility>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 using ViewsTest = Scenario;
 

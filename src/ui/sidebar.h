@@ -11,7 +11,7 @@
 #include <memory>
 #include <vector>
 
-namespace dot::ui {
+namespace orbital::ui {
 class Column;
 class Label;
 class RowLayout;
@@ -22,7 +22,7 @@ class CalendarWindow;
 class MiniMonth;
 
 // The month at a glance and the calendars, each shown or hidden.
-class Sidebar : public dot::ui::ScrollView
+class Sidebar : public orbital::ui::ScrollView
 {
 public:
     explicit Sidebar(CalendarWindow* window);
@@ -40,20 +40,20 @@ private:
     void updateMonth();
     void updateCalendars();
     // A heading with its add button, over a card of calendar rows.
-    dot::ui::RowLayout* addHeading(const std::string& text, const std::string& buttonName);
+    orbital::ui::RowLayout* addHeading(const std::string& text, const std::string& buttonName);
 
     CalendarWindow* m_window;
     // The month the small calendar shows; it follows the main view until
     // its own arrows move it.
     Date m_shownMonth;
-    dot::ui::Label* m_monthLabel;
-    std::vector<dot::ui::Label*> m_headings;
+    orbital::ui::Label* m_monthLabel;
+    std::vector<orbital::ui::Label*> m_headings;
     MiniMonth* m_miniMonth;
     Card* m_calendarList;
-    dot::ui::RowLayout* m_subscriptionHeading;
+    orbital::ui::RowLayout* m_subscriptionHeading;
     Card* m_subscriptionList;
     std::vector<CalendarRow*> m_rows;
     bool m_updatePosted = false;
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 };

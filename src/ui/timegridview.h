@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class ScrollView;
 }
@@ -23,7 +23,7 @@ class EventLine;
 
 // Days side by side over the hours, the week view with seven and the day
 // view with one: all-day events in a strip on top, timed ones as blocks.
-class TimeGridView : public dot::ui::View
+class TimeGridView : public orbital::ui::View
 {
 public:
     static constexpr double Gutter = 56;
@@ -57,7 +57,7 @@ public:
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     class Canvas;
@@ -75,12 +75,12 @@ private:
     DayLayout m_layout;
 
     std::vector<Header*> m_headers;
-    dot::ui::Label* m_allDayLabel;
+    orbital::ui::Label* m_allDayLabel;
     Strip* m_strip;
-    dot::ui::ScrollView* m_scroll;
+    orbital::ui::ScrollView* m_scroll;
     Canvas* m_canvas;
     std::vector<EventLine*> m_bars;
-    std::vector<dot::ui::Label*> m_more;
+    std::vector<orbital::ui::Label*> m_more;
     std::vector<EventBlock*> m_blocks;
 
     std::string m_dragKey;
@@ -90,6 +90,6 @@ private:
     int m_resizeMinutes = 0;
     std::optional<double> m_pendingScroll;
 
-    dot::base::Timer m_nowTimer;
-    std::vector<dot::base::Subscription> m_subscriptions;
+    orbital::base::Timer m_nowTimer;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 };

@@ -18,7 +18,7 @@
 #include <fstream>
 #include <string>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 int main(int argc, char** argv)
 {

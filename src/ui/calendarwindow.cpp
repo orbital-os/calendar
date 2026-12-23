@@ -26,10 +26,10 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
 static const std::vector<std::string> Views{"day", "week", "month", "year"};
 

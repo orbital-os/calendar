@@ -51,9 +51,9 @@ static size_t readHeader(char* data, size_t size, size_t count, void* user)
         return bytes;
     const std::string name(line.substr(0, colon));
     const std::string value = trimmed(line.substr(colon + 1));
-    if (dot::base::strings::equalsIgnoreAsciiCase(name, "ETag"))
+    if (orbital::base::strings::equalsIgnoreAsciiCase(name, "ETag"))
         transfer->result->etag = value;
-    else if (dot::base::strings::equalsIgnoreAsciiCase(name, "Last-Modified"))
+    else if (orbital::base::strings::equalsIgnoreAsciiCase(name, "Last-Modified"))
         transfer->result->lastModified = value;
     return bytes;
 }

@@ -16,9 +16,9 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
 static constexpr double GridTop = 6;
 

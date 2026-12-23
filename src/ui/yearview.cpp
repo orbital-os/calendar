@@ -13,7 +13,7 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 static constexpr double Padding = 16;
 static constexpr double ColumnSpacing = 16;

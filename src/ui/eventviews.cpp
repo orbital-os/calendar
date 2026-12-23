@@ -13,10 +13,10 @@
 #include <algorithm>
 #include <cmath>
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
 static std::string titleOf(const EventItem& item)
 {

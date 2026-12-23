@@ -17,11 +17,11 @@
 #include <string>
 #include <vector>
 
-namespace dbus = dot::base::dbus;
+namespace dbus = orbital::base::dbus;
 
 int main(int argc, char** argv)
 {
-    dot::base::CommandLineParser parser;
+    orbital::base::CommandLineParser parser;
     parser.setApplicationDescription("Dot Calendar");
     parser.setApplicationVersion(CALENDAR_VERSION);
     parser.addHelpOption();
@@ -35,7 +35,7 @@ int main(int argc, char** argv)
         // Local files as absolute paths, other URLs as they are.
         std::string path = argument;
         if (argument.find("://") != std::string::npos) {
-            const std::optional<std::string> local = dot::base::url::toLocalFile(argument);
+            const std::optional<std::string> local = orbital::base::url::toLocalFile(argument);
             if (!local) {
                 files.push_back(argument);
                 continue;
@@ -47,9 +47,9 @@ int main(int argc, char** argv)
     }
     const std::string date = parser.value("date");
 
-    dot::ui::Application application(argc, argv);
+    orbital::ui::Application application(argc, argv);
     application.setApplicationId("dot-calendar");
-    dot::i18n::setDomain("dot-calendar");
+    orbital::i18n::setDomain("dot-calendar");
 
     // A running calendar takes the files and the day, and this process ends.
     dbus::Connection* bus = application.sessionBus();
@@ -78,7 +78,7 @@ int main(int argc, char** argv)
     window.show();
 
     // Imports wait for the calendars to be read.
-    dot::base::Subscription ready;
+    orbital::base::Subscription ready;
     if (!files.empty() || !date.empty()) {
         ready = model.readyChanged.connect([&model, &ready, files, date] {
             model.open(files, date);

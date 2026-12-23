@@ -13,8 +13,8 @@
 // Colours and sizes the calendar's views share.
 namespace Style
 {
-using dot::ui::Color;
-using dot::ui::Theme;
+using orbital::ui::Color;
+using orbital::ui::Theme;
 
 // Point sizes in logical pixels, four thirds of a pixel a point.
 inline double points(double size)
@@ -50,7 +50,7 @@ inline Color separatorColor()
 
 inline const Color& red()
 {
-    static const Color color = dot::ui::accent::red;
+    static const Color color = orbital::ui::accent::red;
     return color;
 }
 

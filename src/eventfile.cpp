@@ -995,9 +995,9 @@ FeedInfo EventFile::feedInfo(std::string_view data)
         const char* value = icalproperty_get_x(property);
         if (!name || !value)
             continue;
-        if (dot::base::strings::equalsIgnoreAsciiCase(name, "X-WR-CALNAME"))
+        if (orbital::base::strings::equalsIgnoreAsciiCase(name, "X-WR-CALNAME"))
             xName = value;
-        else if (dot::base::strings::equalsIgnoreAsciiCase(name, "X-PUBLISHED-TTL"))
+        else if (orbital::base::strings::equalsIgnoreAsciiCase(name, "X-PUBLISHED-TTL"))
             xTtl = value;
     }
     // RFC 7986 first, then the older extensions most publishers write.

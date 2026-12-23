@@ -13,8 +13,8 @@
 
 #include <algorithm>
 
-using dot::i18n::tr;
-using dot::i18n::trNoop;
+using orbital::i18n::tr;
+using orbital::i18n::trNoop;
 
 static const size_t UndoDepth = 20;
 // How far ahead search looks for a repeating event's next occurrence, in days.
@@ -127,7 +127,7 @@ static std::string localPath(const std::string& file)
 CalendarModel::CalendarModel(CalendarStore* store, std::string settingsPath)
     : m_store(store)
     , m_subscriptions(store)
-    , m_settings(settingsPath.empty() ? dot::base::paths::dotConfig("calendar") : std::move(settingsPath))
+    , m_settings(settingsPath.empty() ? orbital::base::paths::dotConfig("calendar") : std::move(settingsPath))
     , m_today(Date::currentDate())
 {
     m_weekStart = std::clamp(int(m_settings.intValue("weekStart", 0)), 0, 7);
@@ -657,7 +657,7 @@ int CalendarModel::eventCount(const std::string& id) const
 
 int CalendarModel::importFile(const std::string& file, const std::string& calendarId)
 {
-    const std::optional<std::string> data = dot::base::file::read(localPath(file));
+    const std::optional<std::string> data = orbital::base::file::read(localPath(file));
     if (!data)
         return -1;
     const int count = m_store->importData(calendarId, *data);
@@ -671,7 +671,7 @@ int CalendarModel::importFile(const std::string& file, const std::string& calend
 
 bool CalendarModel::exportCalendar(const std::string& id, const std::string& file) const
 {
-    return dot::base::file::writeAtomically(localPath(file), m_store->exportCalendar(id));
+    return orbital::base::file::writeAtomically(localPath(file), m_store->exportCalendar(id));
 }
 
 std::string CalendarModel::exportFileName(const std::string& id) const

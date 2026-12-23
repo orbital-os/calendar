@@ -187,18 +187,18 @@ public:
     void activateWindow();
     void open(const std::vector<std::string>& files, const std::string& date);
 
-    dot::base::Signal<> readyChanged;
-    dot::base::Signal<> revisionChanged;
-    dot::base::Signal<> defaultCalendarChanged;
-    dot::base::Signal<> todayChanged;
-    dot::base::Signal<> weekStartChanged;
-    dot::base::Signal<> showWeekNumbersChanged;
-    dot::base::Signal<> viewChanged;
-    dot::base::Signal<> sidebarVisibleChanged;
-    dot::base::Signal<> undoChanged;
-    dot::base::Signal<> activationRequested;
-    dot::base::Signal<Date> dateRequested;
-    dot::base::Signal<std::vector<std::string>> importRequested;
+    orbital::base::Signal<> readyChanged;
+    orbital::base::Signal<> revisionChanged;
+    orbital::base::Signal<> defaultCalendarChanged;
+    orbital::base::Signal<> todayChanged;
+    orbital::base::Signal<> weekStartChanged;
+    orbital::base::Signal<> showWeekNumbersChanged;
+    orbital::base::Signal<> viewChanged;
+    orbital::base::Signal<> sidebarVisibleChanged;
+    orbital::base::Signal<> undoChanged;
+    orbital::base::Signal<> activationRequested;
+    orbital::base::Signal<Date> dateRequested;
+    orbital::base::Signal<std::vector<std::string>> importRequested;
 
 private:
     struct Change
@@ -223,16 +223,16 @@ private:
 
     CalendarStore* m_store;
     Subscriptions m_subscriptions;
-    dot::base::Settings m_settings;
+    orbital::base::Settings m_settings;
     int m_revision = 0;
     Date m_today;
-    dot::base::Timer m_dayTimer;
+    orbital::base::Timer m_dayTimer;
     int m_weekStart = 0;
     bool m_showWeekNumbers = false;
     std::string m_view;
     bool m_sidebarVisible = true;
     std::unordered_set<std::string> m_hidden;
     std::vector<UndoStep> m_undo;
-    dot::base::Subscription m_readySubscription;
-    dot::base::Subscription m_changedSubscription;
+    orbital::base::Subscription m_readySubscription;
+    orbital::base::Subscription m_changedSubscription;
 };

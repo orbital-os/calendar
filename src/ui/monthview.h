@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
@@ -22,7 +22,7 @@ class MoreLabel;
 
 // Six weeks around the current month: events that last a day or more as bars
 // across their days, timed ones as lines under them.
-class MonthView : public dot::ui::View
+class MonthView : public orbital::ui::View
 {
 public:
     static constexpr double HeaderHeight = 30;
@@ -37,16 +37,16 @@ public:
 
     Date gridStart() const;
     // The day under a point of the view, or none outside the grid.
-    std::optional<Date> dateAt(dot::ui::PointF point) const;
+    std::optional<Date> dateAt(orbital::ui::PointF point) const;
 
     bool acceptsPointer() const override { return true; }
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
-    void pointerPress(const dot::ui::PointerEvent& event) override;
-    void pointerRelease(const dot::ui::PointerEvent& event) override;
-    bool scroll(const dot::ui::ScrollEvent& event) override;
+    void paint(orbital::ui::Painter& painter) override;
+    void pointerPress(const orbital::ui::PointerEvent& event) override;
+    void pointerRelease(const orbital::ui::PointerEvent& event) override;
+    bool scroll(const orbital::ui::ScrollEvent& event) override;
 
 private:
     double gutter() const;
@@ -62,9 +62,9 @@ private:
     bool m_live = false;
     std::string m_laidOutKey;
     MonthLayout m_layout;
-    std::vector<dot::ui::Label*> m_weekdays;
-    std::vector<dot::ui::Label*> m_days;
-    std::vector<dot::ui::Label*> m_weekNumbers;
+    std::vector<orbital::ui::Label*> m_weekdays;
+    std::vector<orbital::ui::Label*> m_days;
+    std::vector<orbital::ui::Label*> m_weekNumbers;
     std::vector<EventLine*> m_bars;
     std::vector<MoreLabel*> m_more;
     // Where a dragged event would land.
@@ -74,7 +74,7 @@ private:
     // A wheel step or a touchpad swipe turns the month.
     double m_travel = 0;
     bool m_spent = false;
-    dot::base::Timer m_settle;
+    orbital::base::Timer m_settle;
 
-    std::vector<dot::base::Subscription> m_subscriptions;
+    std::vector<orbital::base::Subscription> m_subscriptions;
 };

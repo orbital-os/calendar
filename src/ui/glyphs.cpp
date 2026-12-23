@@ -11,5 +11,5 @@ static const char* const AddGlyph =
 
 void registerCalendarGlyphs()
 {
-    dot::ui::Icon::registerGlyph("calendar-add", AddGlyph);
+    orbital::ui::Icon::registerGlyph("calendar-add", AddGlyph);
 }

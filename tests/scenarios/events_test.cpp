@@ -13,7 +13,7 @@
 
 #include <string>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 using EventsTest = Scenario;
 
