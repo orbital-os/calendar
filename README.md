@@ -6,13 +6,13 @@ and writes standard iCalendar files. Calendars published on the web, such as
 public holidays, can be subscribed to and are kept up to date.
 
 Events are kept as one `.ics` file per event in
-`~/.local/share/dot-calendar/calendars/`, one directory per calendar.
-`dot-calendar-reminders` starts with the session and shows alerts as
+`~/.local/share/orbital-calendar/calendars/`, one directory per calendar.
+`orbital-calendar-reminders` starts with the session and shows alerts as
 notifications while the calendar is closed.
 
 ## Dependencies
 
-Calendar uses the Dot toolkit (`dot-toolkit`), libical, ICU and
+Calendar uses the Dot toolkit (`orbital-toolkit`), libical, ICU and
 libcurl (for subscribed web calendars).
 
 ```sh

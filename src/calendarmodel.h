@@ -118,7 +118,7 @@ struct EventForm
 class CalendarModel
 {
 public:
-    // The settings live in ~/.config/dot/calendar.conf unless a path is given.
+    // The settings live in ~/.config/orbital/calendar.conf unless a path is given.
     explicit CalendarModel(CalendarStore* store, std::string settingsPath = {});
 
     CalendarModel(const CalendarModel&) = delete;

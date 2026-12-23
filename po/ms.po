@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-calendar\n"
+"Project-Id-Version: orbital-calendar\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-20 18:46+0800\n"
 "PO-Revision-Date: 2026-10-31 15:53+0800\n"
@@ -97,7 +97,7 @@ msgstr "Kalendar tidak dapat disimpan."
 msgid "This calendar is not a subscription."
 msgstr "Kalendar ini bukan langganan."
 
-#: src/ui/calendarwindow.cpp src/ui/eventdialog.cpp dot-calendar.desktop
+#: src/ui/calendarwindow.cpp src/ui/eventdialog.cpp orbital-calendar.desktop
 msgid "Calendar"
 msgstr "Kalendar"
 
@@ -620,15 +620,15 @@ msgstr "Langganan"
 msgid "all-day"
 msgstr "sepanjang hari"
 
-#: dot-calendar.desktop
+#: orbital-calendar.desktop
 msgid "Keep track of events and appointments"
 msgstr "Jejaki acara dan janji temu"
 
-#: dot-calendar.desktop
+#: orbital-calendar.desktop
 msgid "Events;Appointments;Schedule;Date;"
 msgstr "Acara;Janji Temu;Jadual;Tarikh;Events;Appointments;"
 
-#: dot-calendar-reminders.desktop
+#: orbital-calendar-reminders.desktop
 msgid "Calendar Reminders"
 msgstr "Peringatan Kalendar"
 

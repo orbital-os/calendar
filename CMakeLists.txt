@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(dot-calendar VERSION 1.0 LANGUAGES CXX)
+project(orbital-calendar VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -54,22 +54,22 @@ add_library(calendar-ui STATIC
 )
 target_link_libraries(calendar-ui PUBLIC calendar-core Orbital::Toolkit)
 
-add_executable(dot-calendar src/main.cpp)
-target_compile_definitions(dot-calendar PRIVATE CALENDAR_VERSION="${PROJECT_VERSION}")
-target_link_libraries(dot-calendar PRIVATE calendar-ui)
+add_executable(orbital-calendar src/main.cpp)
+target_compile_definitions(orbital-calendar PRIVATE CALENDAR_VERSION="${PROJECT_VERSION}")
+target_link_libraries(orbital-calendar PRIVATE calendar-ui)
 
-add_executable(dot-calendar-reminders
+add_executable(orbital-calendar-reminders
     src/remindersmain.cpp
     src/reminderservice.cpp
 )
-target_link_libraries(dot-calendar-reminders PRIVATE calendar-core)
+target_link_libraries(orbital-calendar-reminders PRIVATE calendar-core)
 
-install(TARGETS dot-calendar dot-calendar-reminders RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS orbital-calendar orbital-calendar-reminders RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
-dot_add_translations(dot-calendar SOURCES src
-                          DESKTOP_FILES dot-calendar.desktop dot-calendar-reminders.desktop)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-calendar.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-calendar-reminders.desktop
+dot_add_translations(orbital-calendar SOURCES src
+                          DESKTOP_FILES orbital-calendar.desktop orbital-calendar-reminders.desktop)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/orbital-calendar.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/orbital-calendar-reminders.desktop
         DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/xdg/autostart)
 
 if(BUILD_TESTING)

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-calendar\n"
+"Project-Id-Version: orbital-calendar\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-20 18:46+0800\n"
 "PO-Revision-Date: 2026-10-31 15:53+0800\n"
@@ -99,7 +99,7 @@ msgstr "Nie można zapisać kalendarza."
 msgid "This calendar is not a subscription."
 msgstr "Ten kalendarz nie jest subskrypcją."
 
-#: src/ui/calendarwindow.cpp src/ui/eventdialog.cpp dot-calendar.desktop
+#: src/ui/calendarwindow.cpp src/ui/eventdialog.cpp orbital-calendar.desktop
 msgid "Calendar"
 msgstr "Kalendarz"
 
@@ -644,15 +644,15 @@ msgstr "Subskrypcje"
 msgid "all-day"
 msgstr "cały dzień"
 
-#: dot-calendar.desktop
+#: orbital-calendar.desktop
 msgid "Keep track of events and appointments"
 msgstr "Śledź wydarzenia i spotkania"
 
-#: dot-calendar.desktop
+#: orbital-calendar.desktop
 msgid "Events;Appointments;Schedule;Date;"
 msgstr "Wydarzenia;Spotkania;Terminy;Harmonogram;Data;Kalendarz;Events;Appointments;"
 
-#: dot-calendar-reminders.desktop
+#: orbital-calendar-reminders.desktop
 msgid "Calendar Reminders"
 msgstr "Przypomnienia kalendarza"
 

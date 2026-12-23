@@ -14,7 +14,7 @@
 int main()
 {
     orbital::base::Locale::setProcessLocale();
-    orbital::i18n::setDomain("dot-calendar");
+    orbital::i18n::setDomain("orbital-calendar");
     orbital::base::EventLoop loop;
     orbital::base::dbus::Connection* bus = orbital::base::dbus::Connection::session(&loop);
     if (!bus || !bus->requestName("org.orbital.CalendarReminders"))

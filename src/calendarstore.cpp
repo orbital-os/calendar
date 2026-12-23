@@ -71,7 +71,7 @@ CalendarStore::~CalendarStore() = default;
 
 std::string CalendarStore::defaultRoot()
 {
-    return base::paths::dataHome() + "/dot-calendar/calendars";
+    return base::paths::dataHome() + "/orbital-calendar/calendars";
 }
 
 CalendarStore::Entry CalendarStore::makeEntry(std::shared_ptr<const EventFile> file)

@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Calendar Reminders
-Exec=dot-calendar-reminders
-TryExec=dot-calendar-reminders
-NoDisplay=true
-OnlyShowIn=Dot;

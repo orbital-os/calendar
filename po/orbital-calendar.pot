@@ -1,7 +1,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-calendar\n"
+"Project-Id-Version: orbital-calendar\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-20 18:46+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -99,7 +99,7 @@ msgstr ""
 msgid "This calendar is not a subscription."
 msgstr ""
 
-#: src/ui/calendarwindow.cpp src/ui/eventdialog.cpp dot-calendar.desktop
+#: src/ui/calendarwindow.cpp src/ui/eventdialog.cpp orbital-calendar.desktop
 msgid "Calendar"
 msgstr ""
 
@@ -633,14 +633,14 @@ msgstr ""
 msgid "all-day"
 msgstr ""
 
-#: dot-calendar.desktop
+#: orbital-calendar.desktop
 msgid "Keep track of events and appointments"
 msgstr ""
 
-#: dot-calendar.desktop
+#: orbital-calendar.desktop
 msgid "Events;Appointments;Schedule;Date;"
 msgstr ""
 
-#: dot-calendar-reminders.desktop
+#: orbital-calendar-reminders.desktop
 msgid "Calendar Reminders"
 msgstr ""

@@ -92,7 +92,7 @@ Download download(const std::string& url, const std::string& etag, const std::st
     curl_easy_setopt(handle, CURLOPT_LOW_SPEED_TIME, 60L);
     // Name resolution may not raise signals on a worker thread.
     curl_easy_setopt(handle, CURLOPT_NOSIGNAL, 1L);
-    curl_easy_setopt(handle, CURLOPT_USERAGENT, "dot-calendar/1.0");
+    curl_easy_setopt(handle, CURLOPT_USERAGENT, "orbital-calendar/1.0");
     curl_easy_setopt(handle, CURLOPT_HTTPHEADER, headerList.get());
     curl_easy_setopt(handle, CURLOPT_WRITEFUNCTION, writeBody);
     curl_easy_setopt(handle, CURLOPT_WRITEDATA, &transfer);

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-calendar\n"
+"Project-Id-Version: orbital-calendar\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-20 18:46+0800\n"
 "PO-Revision-Date: 2026-10-31 15:53+0800\n"
@@ -99,7 +99,7 @@ msgstr "Kalendář nelze uložit."
 msgid "This calendar is not a subscription."
 msgstr "Tento kalendář není odběr."
 
-#: src/ui/calendarwindow.cpp src/ui/eventdialog.cpp dot-calendar.desktop
+#: src/ui/calendarwindow.cpp src/ui/eventdialog.cpp orbital-calendar.desktop
 msgid "Calendar"
 msgstr "Kalendář"
 
@@ -644,15 +644,15 @@ msgstr "Odběry"
 msgid "all-day"
 msgstr "celý den"
 
-#: dot-calendar.desktop
+#: orbital-calendar.desktop
 msgid "Keep track of events and appointments"
 msgstr "Sledujte události a schůzky"
 
-#: dot-calendar.desktop
+#: orbital-calendar.desktop
 msgid "Events;Appointments;Schedule;Date;"
 msgstr "Události;Schůzky;Rozvrh;Plán;Datum;Kalendář;"
 
-#: dot-calendar-reminders.desktop
+#: orbital-calendar-reminders.desktop
 msgid "Calendar Reminders"
 msgstr "Připomínky kalendáře"
 

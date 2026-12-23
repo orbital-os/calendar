@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar Reminders
+Exec=orbital-calendar-reminders
+TryExec=orbital-calendar-reminders
+NoDisplay=true
+OnlyShowIn=Orbital;

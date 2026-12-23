@@ -48,8 +48,8 @@ int main(int argc, char** argv)
     const std::string date = parser.value("date");
 
     orbital::ui::Application application(argc, argv);
-    application.setApplicationId("dot-calendar");
-    orbital::i18n::setDomain("dot-calendar");
+    application.setApplicationId("orbital-calendar");
+    orbital::i18n::setDomain("orbital-calendar");
 
     // A running calendar takes the files and the day, and this process ends.
     dbus::Connection* bus = application.sessionBus();
